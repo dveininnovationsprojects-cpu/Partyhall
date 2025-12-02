@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Party Hearty Hall — Convention & Events (Chennai)</title>
+  <meta name="description" content="Party Hearty Hall — Convention & Event venue in Chennai. Weddings, corporate events, birthdays. Packages ₹50,000–₹2,00,000. Book now." />
+  <meta name="keywords" content="convention hall, party hall Chennai, banquet hall, wedding venue, corporate events" />
+  <meta name="author" content="Party Hearty Hall" />
+  <meta property="og:title" content="Party Hearty Hall — Convention & Events (Chennai)">
+  <meta property="og:description" content="Weddings, corporate events, birthdays. Packages ₹50,000–₹2,00,000. Book your date.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1400&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- Structured data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    "name": "Party Hearty Hall",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "210 Event Plaza",
+      "addressLocality": "Chennai",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "600001",
+      "addressCountry": "IN"
+    },
+    "telephone": "+919840612345",
+    "url": ".",
+    "description": "Convention & event venue for weddings, corporate events, birthday parties."
+  }
+  </script>
+
+  <style>
+    /* =========================
+       PARTY HEARTY HALL - SINGLE FILE
+       All features: responsiveness, dark mode, slider, modal gallery,
+       price calculator, whatsapp button, floating quick menu, testimonials,
+       sticky header, animations, accessible focus states.
+       ========================= */
+
+    :root{
+      --accent: #5b21b6;
+      --accent-2: #ec4899;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --radius: 12px;
+      --maxwidth: 1180px;
+      --shadow: 0 10px 30px rgba(11,17,35,0.06);
+      --glass: rgba(255,255,255,0.6);
+      --min-price: 50000;
+      --max-price: 200000;
+      --text: #0f172a;
+      --success: #16a34a;
+      --danger: #b91c1c;
+      --whatsapp: #25D366;
+      --line: rgba(15,23,42,0.06);
+    }
+
+    /* Dark mode variables (will be toggled on body.dark) */
+    body.dark {
+      --bg: #061026;
+      --card: #07132a;
+      --muted: #9aa6bf;
+      --text: #e6eef8;
+      --line: rgba(255,255,255,0.06);
+    }
+
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #ffffff);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .site{
+      width:100%;
+      max-width:var(--maxwidth);
+      margin:8px;
+    }
+
+    /* Header / Sticky */
+    header{
+      position:sticky;
+      top:12px;
+      z-index:40;
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+      backdrop-filter: blur(6px);
+      border-radius:14px;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      box-shadow:var(--shadow);
+      border: 1px solid var(--line);
+    }
+    body.dark header{
+      background: linear-gradient(90deg, rgba(7,19,42,0.6), rgba(7,19,42,0.35));
+    }
+
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:800;font-size:18px;box-shadow:var(--shadow);
+      flex-shrink:0;
+    }
+    .brand .title{font-weight:800;font-size:16px}
+    .brand .sub{font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:var(--line);color:var(--text)}
+    nav a.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:var(--shadow)}
+
+    /* Toggle and small controls */
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;justify-content:center;
+      padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+      background:var(--card);cursor:pointer;font-weight:700;color:var(--text);
+      box-shadow: 0 6px 18px rgba(11,17,35,0.04);
+    }
+    .btn:focus{outline:3px solid rgba(91,33,182,0.12);outline-offset:3px}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:0}
+
+    /* Hero */
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:20px;
+      align-items:center;
+      background: linear-gradient(90deg, rgba(91,33,182,0.04), rgba(236,72,153,0.02));
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+    }
+    .hero h1{margin:0;font-size:28px;letter-spacing:-0.3px}
+    .hero p{color:var(--muted);margin-top:10px}
+    .hero .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+    .hero-photo{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);height:300px;background:#ddd}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Quick links card */
+    .quick{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;
+      background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--line);
+    }
+    .quick .small{font-size:13px;color:var(--muted)}
+
+    /* Grid features */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
+    .feature-title{font-weight:700;margin-bottom:6px}
+    .feature-sub{color:var(--muted);font-size:14px}
+
+    /* Packages */
+    .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .pkg-name{font-weight:800;margin-bottom:8px}
+    .pkg-price{color:var(--accent);font-weight:800}
+
+    /* Occasions */
+    .occasions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+    .occasion-card{padding:14px;border-radius:10px;background:linear-gradient(180deg,var(--card),#fbfbff);box-shadow:var(--shadow);border:1px solid var(--line)}
+    .occasion-title{font-weight:800;margin-bottom:6px;color:var(--accent)}
+    .occasion-price{font-weight:800;color:#047857}
+
+    /* Gallery & slider */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}
+    .modal .inner{max-width:1100px;width:100%;border-radius:12px;overflow:hidden;background:#000}
+    .modal img{width:100%;height:auto;display:block}
+
+    /* Slider (simple) */
+    .slider{position:relative;overflow:hidden;border-radius:12px}
+    .slides{display:flex;transition:transform 0.5s ease}
+    .slide{min-width:100%;flex:0 0 100%}
+    .slider-controls{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;pointer-events:none}
+    .slider-controls button{pointer-events:auto}
+
+    /* Booking form and calculator */
+    form.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:transparent;color:var(--text)}
+    textarea{min-height:100px}
+    .estimate{background:linear-gradient(90deg,#fff,#fbfbff);padding:12px;border-radius:10px;border:1px solid #eef2ff;font-weight:700;text-align:center}
+    .estimate small{display:block;font-size:12px;color:var(--muted)}
+    .submit-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+
+    /* Testimonials slider */
+    .testimonials{display:flex;gap:12px;overflow:hidden;padding:8px 0}
+    .testimonial{min-width:100%;padding:16px;background:var(--card);border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+
+    /* Floating WhatsApp & quick menu */
+    .floating{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:90;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:flex-end;
+    }
+    .fab{
+      width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--whatsapp);color:#fff;box-shadow:var(--shadow);
+      border:4px solid rgba(255,255,255,0.8);cursor:pointer;font-weight:800;
+    }
+    .quick-menu{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+    .quick-menu a{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:10px;border:1px solid var(--line);text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
+
+    /* Footer */
+    footer{margin-top:28px;color:var(--muted);text-align:center;font-size:14px;padding:18px}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+    .hide{display:none}
+    .center{text-align:center}
+
+    /* Focus states */
+    a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid rgba(91,33,182,0.12);outline-offset:2px}
+
+    /* Animations (simple reveal) */
+    .reveal{opacity:0;transform:translateY(8px);transition:all .6s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .packages{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      form.row{grid-template-columns:1fr}
+      .occasions{grid-template-columns:repeat(2,1fr)}
+      .hero-photo{height:220px}
+    }
+    @media (max-width:720px){
+      header{padding:10px}
+      .logo{width:48px;height:48px}
+      .hero-photo{height:200px}
+      .hero h1{font-size:22px}
+      nav a{padding:6px 8px;font-size:13px}
+    }
+    @media (max-width:520px){
+      body{padding:12px}
+      .gallery img{height:110px}
+      .grid-3{grid-template-columns:1fr}
+      .hero-photo{height:180px}
+      .floating{right:12px;bottom:12px}
+    }
+
+    /* extra whitespace to help visual length */
+    .spacer{height:8px}
+  </style>
+</head>
+<body>
+  <div class="site" id="site">
+
+    <!-- Header -->
+    <header role="banner" aria-label="Main header">
+      <a class="brand" href="#" onclick="openSamePage('home');return false;">
+        <div class="logo" aria-hidden="true">PH</div>
+        <div>
+          <div class="title">Party Hearty Hall</div>
+          <div class="sub">Weddings • Corporate • Birthdays — Chennai</div>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Primary navigation">
+        <a href="?page=home" onclick="openSamePage('home');return false">Home</a>
+        <a href="?page=features" onclick="openSamePage('features');return false">Features</a>
+        <a href="?page=packages" onclick="openSamePage('packages');return false">Packages</a>
+        <a href="?page=occasions" onclick="openSamePage('occasions');return false">Occasions</a>
+        <a href="?page=gallery" onclick="openSamePage('gallery');return false">Gallery</a>
+        <a class="primary" href="?page=booking" onclick="openSamePage('booking');return false">Book Now</a>
+      </nav>
+
+      <div class="controls">
+        <button class="btn" id="toggleTheme" title="Toggle dark / light">🌓</button>
+        <button class="btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Check Availability</button>
+      </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <main id="homePage" class="page active" role="main">
+      <section class="hero reveal" id="hero" aria-label="Hero section">
+        <div>
+          <h1>Make every event memorable — space, style, and service</h1>
+          <p class="muted">Spacious halls for up to 1200 guests, flexible packages, catering partners and experienced event managers. Host weddings, corporate events, conferences or private parties with ease.</p>
+
+          <div class="actions">
+            <button class="btn primary" onclick="openSamePage('booking')">Book Now</button>
+            <button class="btn" onclick="openSamePage('gallery')">View Gallery</button>
+            <button class="btn" onclick="document.getElementById('contactPage').scrollIntoView({behavior:'smooth'})">Contact</button>
+          </div>
+
+          <div class="quick reveal" style="margin-top:14px">
+            <div class="small">Quick actions — open in new tab or view details</div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button class="btn" onclick="openNewPage('features')">Features</button>
+              <button class="btn" onclick="openNewPage('packages')">Packages</button>
+              <button class="btn" onclick="openNewPage('occasions')">Occasions</button>
+              <button class="btn" onclick="openNewPage('gallery')">Gallery</button>
+            </div>
+          </div>
+
+          <div class="grid-3 reveal">
+            <div class="card">
+              <div class="feature-title">Capacity</div>
+              <div class="feature-sub">Up to 1,200 guests — multiple seating layouts</div>
+            </div>
+            <div class="card">
+              <div class="feature-title">Parking</div>
+              <div class="feature-sub">Parking for 300+ vehicles with valet option</div>
+            </div>
+            <div class="card">
+              <div class="feature-title">AV & Lighting</div>
+              <div class="feature-sub">In-house lighting, sound & projection support</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo reveal" aria-hidden="false">
+          <img src="./hall1.webp" alt="Party Hall interior">
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="featuresPage" class="page reveal" style="margin-top:22px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2>Features & Amenities</h2>
+              <p class="muted">Everything you need under one roof — stage, AV, catering partners, bridal rooms, parking.</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openSamePage('home')">Back</button>
+              <button class="btn primary" onclick="openSamePage('booking')">Book</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:18px">
+            <div class="card">
+              <div class="feature-title">Stage & Backdrop</div>
+              <div class="feature-sub">Custom stage design and setup included for Premium & Deluxe packages.</div>
+            </div>
+            <div class="card">
+              <div class="feature-title">Catering Partners</div>
+              <div class="feature-sub">Choice of experienced caterers — vegetarian & non-vegetarian menus available.</div>
+            </div>
+            <div class="card">
+              <div class="feature-title">Bridal & Green Rooms</div>
+              <div class="feature-sub">Private, comfortable rooms for preparations and changing.</div>
+            </div>
+
+            <div class="card">
+              <div class="feature-title">Lighting & Sound</div>
+              <div class="feature-sub">Professional lights, mixers and sound engineers on request.</div>
+            </div>
+            <div class="card">
+              <div class="feature-title">Parking & Valet</div>
+              <div class="feature-sub">Sufficient parking and optional valet for guests.</div>
+            </div>
+            <div class="card">
+              <div class="feature-title">Event Manager</div>
+              <div class="feature-sub">Dedicated event manager for Premium & Deluxe packages.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section id="packagesPage" class="page reveal" style="margin-top:22px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2>Packages</h2>
+              <p class="muted">Choose a package that fits your event size and style. Estimated ranges shown below.</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openSamePage('home')">Back</button>
+              <button class="btn primary" onclick="openSamePage('booking')">Proceed to Booking</button>
+            </div>
+          </div>
+
+          <div class="packages" style="margin-top:16px">
+            <div class="card">
+              <div class="pkg-name">Standard</div>
+              <div class="pkg-price">₹50,000 — ₹75,000 (approx)</div>
+              <div style="margin-top:8px" class="muted">Hall rental • Basic lights & sound • Standard seating</div>
+              <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+                <div class="muted">Flat hall fee ₹20,000</div>
+                <button class="btn primary" onclick="openNewPage('booking','','{pkg:standard}')">Select</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="pkg-name">Premium</div>
+              <div class="pkg-price">₹80,000 — ₹1,50,000 (approx)</div>
+              <div style="margin-top:8px" class="muted">Decor package • Professional sound • Stage setup</div>
+              <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+                <div class="muted">Flat hall fee ₹20,000</div>
+                <button class="btn primary" onclick="openNewPage('booking','','{pkg:premium}')">Select</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="pkg-name">Deluxe</div>
+              <div class="pkg-price">₹1,50,000 — ₹2,00,000 (approx)</div>
+              <div style="margin-top:8px" class="muted">Custom decor • Catering partner • Event manager</div>
+              <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+                <div class="muted">Flat hall fee ₹20,000</div>
+                <button class="btn primary" onclick="openNewPage('booking','','{pkg:deluxe}')">Select</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OCCASIONS -->
+      <section id="occasionsPage" class="page reveal" style="margin-top:22px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2>Occasions</h2>
+              <p class="muted">Packages tailored to each occasion. Click an occasion to open its full details.</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openSamePage('home')">Back</button>
+              <button class="btn primary" onclick="openSamePage('booking')">Book Now</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="showOccasion('wedding')">Weddings</button>
+            <button class="btn" onclick="showOccasion('birthday')">Birthday Parties</button>
+            <button class="btn" onclick="showOccasion('corporate')">Corporate Events</button>
+            <button class="btn" onclick="showOccasion('engagement')">Engagement</button>
+            <button class="btn" onclick="showOccasion('baby')">Baby Shower</button>
+            <button class="btn" onclick="showOccasion('reception')">Reception</button>
+            <button class="btn" onclick="showOccasion('other')">Other Celebrations</button>
+          </div>
+
+          <div id="occasionDetails" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- GALLERY + SLIDER -->
+      <section id="gallerySection" class="page reveal" style="margin-top:22px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h2>Gallery</h2>
+              <p class="muted">Click any image to preview — images reflect hall styling ideas similar to the links you provided.</p>
+            </div>
+            <div>
+              <button class="btn" onclick="openSamePage('home')">Back</button>
+              <button class="btn primary" onclick="openSamePage('booking')">Book</button>
+            </div>
+          </div>
+
+          <!-- Slider -->
+          <div style="margin-top:12px" class="slider" id="mainSlider" aria-roledescription="carousel">
+            <div class="slides" id="slides">
+              <div class="slide">
+                <img src="./hall2.webp" alt="Hall interior 1" style="width:100%;height:420px;object-fit:cover">
+              </div>
+              <div class="slide">
+                <img src="./hall3.jpg" alt="Hall interior 2" style="width:100%;height:420px;object-fit:cover">
+              </div>
+              <div class="slide">
+                <img src="./hall4.jpg" alt="Hall interior 3" style="width:100%;height:420px;object-fit:cover">
+              </div>
+            </div>
+            <div class="slider-controls">
+              <button class="btn" id="prevSlide" aria-label="Previous slide">◀</button>
+              <button class="btn" id="nextSlide" aria-label="Next slide">▶</button>
+            </div>
+          </div>
+
+          <!-- grid gallery (click opens modal) -->
+          <div class="gallery" style="margin-top:12px">
+            <img src="./hall5.jpeg" alt="event" onclick="openModal(this.src)">
+            <img src="./hall6.webp" alt="event" onclick="openModal(this.src)">
+            <img src="./hall7.webp" alt="event" onclick="openModal(this.src)">
+            <img src="./hall8.jpeg" alt="event" onclick="openModal(this.src)">
+            <img src="./hall9.jpeg" alt="event" onclick="openModal(this.src)">
+            <img src="./hall10.jpg" alt="event" onclick="openModal(this.src)">
+          </div>
+        </div>
+      </section>
+
+      <section id="booking" class="page reveal" style="margin-top:22px">
+        <div class="card booking" id="bookingCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2>Book the Hall</h2>
+              <p class="muted">Fill the form and we'll confirm availability and pricing. Use the calculator to estimate total cost.</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openSamePage('home')">Back</button>
+              <button class="btn" onclick="openSamePage('occasions')">View Occasions</button>
+            </div>
+          </div>
+
+          <form id="bookingForm" onsubmit="return submitBooking(event)" style="margin-top:12px">
+            <div class="row">
+              <div>
+                <label for="name">Name *</label>
+                <input id="name" name="name" required placeholder="Your full name">
+              </div>
+              <div>
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com">
+              </div>
+
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" placeholder="+91 98765 43210">
+              </div>
+              <div>
+                <label for="date">Event Date *</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+
+              <div>
+                <label for="guests">Estimated guests</label>
+                <input id="guests" name="guests" type="number" min="1" value="100" onchange="updateEstimate()">
+              </div>
+
+              <div>
+                <label for="package">Package</label>
+                <select id="package" name="package" onchange="updateEstimate()">
+                  <option value="standard">Standard — ₹300/guest</option>
+                  <option value="premium">Premium — ₹500/guest</option>
+                  <option value="deluxe">Deluxe — ₹800/guest</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="decor">Decoration</label>
+                <select id="decor" onchange="updateEstimate()">
+                  <option value="basic">Basic (included)</option>
+                  <option value="themed">Themed (+₹20,000)</option>
+                  <option value="luxury">Luxury (+₹50,000)</option>
+                </select>
+              </div>
+
+              <div style="grid-column:1/-1">
+                <label for="notes">Notes / Requirements</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Any special requests (decor, seating, catering)"></textarea>
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <div class="estimate" id="estimateBox">Estimated total: ₹0 <small>auto-updates</small></div>
+              <button class="btn primary" type="submit">Submit Booking Request</button>
+              <div class="muted">We'll confirm availability and reach out within 24 hours.</div>
+            </div>
+          </form>
+
+          <div id="msg" style="margin-top:10px;font-weight:700;color:var(--muted)"></div>
+        </div>
+
+        <div style="height:12px" class="spacer"></div>
+
+        <div class="card" aria-live="polite" style="margin-top:12px">
+          <h3>Booking Tips</h3>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Peak months require early booking and a deposit.</li>
+            <li>Packages can be customised; tell us in the notes field.</li>
+            <li>Prices above are estimates and may vary with add-ons.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="testimonials" class="page reveal" style="margin-top:22px">
+        <div class="card">
+          <h2>What clients say</h2>
+          <div class="testimonials" id="testiWrap" style="margin-top:12px">
+            <div class="testimonial">
+              <strong>Sam — Wedding</strong>
+              <p class="muted" style="margin-top:8px">"Fantastic service. The team handled everything and the reception was perfect. Great lighting and sound."</p>
+            </div>
+            <div class="testimonial">
+              <strong>Rita — Corporate Event</strong>
+              <p class="muted" style="margin-top:8px">"Professional and punctual. AV setup was flawless and the breakout rooms were well organized."</p>
+            </div>
+            <div class="testimonial">
+              <strong>Ajay — Birthday</strong>
+              <p class="muted" style="margin-top:8px">"We loved the decor themes and the kids enjoyed the play area. Highly recommended."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contactPage" class="page reveal" style="margin-top:22px">
+        <div class="card" id="contactCard">
+          <h2>Contact</h2>
+
+          <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;align-items:flex-start">
+            <div style="flex:1;min-width:260px">
+              <div style="font-weight:800">GPN Party Hall</div>
+              <div class="muted">210 Event Plaza, Chennai, Tamil Nadu, 600001</div>
+              <div style="margin-top:8px">
+                <div><strong>Phone:</strong> <a href="tel:+919840612345">+91 98406 12345</a></div>
+                <div><strong>Email:</strong> <a href="mailto:gpn@0896.com">gpn@0896.com</a></div>
+              </div>
+
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <a class="btn" href="tel:+919840612345">Call</a>
+                <a class="btn primary" href="https://wa.me/919840612345?text=Hi%20Party%20Hearty%20Hall%20-%20I%20want%20to%20enquire" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+
+            <div style="flex:1;min-width:300px">
+              <iframe title="map" src="./map.avif" width="100%" height="230" style="border:0;border-radius:8px" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>FAQ</h3>
+          <div class="faq" style="margin-top:8px">
+            <details><summary>What is the seating capacity?</summary><div class="muted" style="margin-top:8px">We can host up to 1,200 guests. Standard banquet and theatre-style seating available; custom layouts on request.</div></details>
+            <details><summary>Is outside catering allowed?</summary><div class="muted" style="margin-top:8px">We work with preferred caterers. Outside caterers allowed only with prior approval.</div></details>
+            <details><summary>How do I confirm a booking?</summary><div class="muted" style="margin-top:8px">Submit the booking form. We will check availability and send an invoice. A deposit confirms the date.</div></details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Party Hearty Hall — All rights reserved. • Designed for Chennai
+    </footer>
+  </div>
+
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" onclick="closeModal(event)">
+    <div class="inner" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="expanded gallery">
+    </div>
+  </div>
+
+  <!-- Floating quick menu & WhatsApp -->
+  <div class="floating" aria-hidden="false">
+    <div class="quick-menu hide" id="quickMenu">
+      <a href="tel:+919840612345"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 16v4a1 1 0 0 1-1 1 19 19 0 0 1-8-2.5A19 19 0 0 1 4.5 7 1 1 0 0 1 5.5 6h4a1 1 0 0 1 1 .8 12 12 0 0 0 .6 3 1 1 0 0 1-.2 1L9 12a12 12 0 0 0 6 6l1.7-2.4a1 1 0 0 1 .9-.6 12 12 0 0 0 3 .6 1 1 0 0 1 1 .8z" fill="#0f172a"/></svg> Call</a>
+      <a href="https://wa.me/919840612345?text=Hi%20I%20want%20to%20book" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5A10 10 0 1 0 12 22a9.8 9.8 0 0 0 5.3-1.5L22 20l-1.5-4.7A9.8 9.8 0 0 0 21 12 10 10 0 0 0 20.5 3.5z" fill="#25D366"/></svg> WhatsApp</a>
+      <a href="https://www.google.com/maps/search/Party+Hearty+Hall+Chennai" target="_blank" rel="noopener">Directions</a>
+      <a href="?page=booking" onclick="openSamePage('booking');return false;">Book Now</a>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <div title="Quick actions" style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn" id="quickToggle" aria-expanded="false" aria-controls="quickMenu" onclick="toggleQuick()">
+          ☰
+        </button>
+      </div>
+
+      <!-- WhatsApp floating -->
+      <a class="fab" href="https://wa.me/919840612345?text=Hi%20Party%20Hearty%20Hall%20-%20I%20want%20to%20book" target="_blank" rel="noopener" title="Chat on WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.52 3.48a11 11 0 10-15.56 15.56L3 21l1.96-1.03A11 11 0 0020.52 3.48zM12 20a8 8 0 118-8 8 8 0 01-8 8z" fill="#fff"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    
+    function qs(sel){return document.querySelector(sel)}
+    function qsa(sel){return document.querySelectorAll(sel)}
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function getQuery(){
+      const q = {};
+      const s = window.location.search.replace('?', '');
+      if(!s) return q;
+      s.split('&').forEach(pair=>{
+        const [k,v]=pair.split('=');
+        if(k) q[decodeURIComponent(k)] = v ? decodeURIComponent(v) : '';
+      });
+      return q;
+    }
+    function showPageByName(name){
+      const pages = {
+        home: document.getElementById('homePage'),
+        features: document.getElementById('featuresPage'),
+        packages: document.getElementById('packagesPage'),
+        occasions: document.getElementById('occasionsPage'),
+        gallery: document.getElementById('gallerySection'),
+        booking: document.getElementById('booking'),
+        contact: document.getElementById('contactPage'),
+        testimonials: document.getElementById('testimonials')
+      };
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      if(name && pages[name]){
+        pages[name].classList.add('active');
+        pages[name].scrollIntoView({behavior:'smooth'});
+      } else {
+        pages.home.classList.add('active');
+        pages.home.scrollIntoView({behavior:'smooth'});
+      }
+    }
+    function bootPageFromQuery(){
+      const q = getQuery();
+      const page = q.page || '';
+      showPageByName(page || 'home');
+      if(q.page === 'booking' && q.pkg){
+        try{ document.getElementById('package').value = q.pkg; }catch(e){}
+      }
+    }
+    window.openNewPage = function(pageName, subName, extra){
+      let q = '?page=' + encodeURIComponent(pageName || 'home');
+      if(subName) q += '&sub=' + encodeURIComponent(subName);
+      if(extra && typeof extra === 'object') {
+        Object.keys(extra).forEach(k=>{ q += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(extra[k]) });
+      }
+      const newUrl = window.location.pathname + q;
+      window.open(newUrl, '_blank');
+    }
+    window.openSamePage = function(pageName){
+      const q = '?page=' + encodeURIComponent(pageName || 'home');
+      window.location.href = window.location.pathname + q;
+    }
+
+    function openModal(src){
+      const m = document.getElementById('modal');
+      const img = document.getElementById('modalImg');
+      img.src = src;
+      m.style.display = 'flex';
+      m.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e){
+      if(e.target.id === 'modal' || e.type === 'keydown' && e.key === 'Escape'){
+        const m = document.getElementById('modal');
+        m.style.display = 'none';
+        m.setAttribute('aria-hidden', 'true');
+        document.getElementById('modalImg').src = '';
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ closeModal({target:{id:'modal'}, type:'keydown', key:'Escape'}); }
+    });
+
+    (function sliderInit(){
+      const slides = document.getElementById('slides');
+      const prev = document.getElementById('prevSlide');
+      const next = document.getElementById('nextSlide');
+      if(!slides) return;
+      let idx = 0;
+      const total = slides.children.length;
+      function show(i){ slides.style.transform = 'translateX(' + (-i * 100) + '%)'; }
+      function nextSlide(){ idx = (idx + 1) % total; show(idx); }
+      function prevSlide(){ idx = (idx - 1 + total) % total; show(idx); }
+      let auto = setInterval(nextSlide, 4500);
+      next && next.addEventListener('click', ()=>{ nextSlide(); resetAuto(); });
+      prev && prev.addEventListener('click', ()=>{ prevSlide(); resetAuto(); });
+      function resetAuto(){ clearInterval(auto); auto = setInterval(nextSlide, 4500); }
+    })();
+
+    // Testimonials carousel (simple auto)
+    (function testimonialsInit(){
+      const wrap = document.getElementById('testiWrap');
+      if(!wrap) return;
+      let pos = 0;
+      const step = wrap.children.length ? wrap.children[0].offsetWidth : 300;
+      function tick(){ pos = (pos + 1) % wrap.children.length; wrap.style.transform = 'translateX(' + (-pos * 100) + '%)'; }
+      setInterval(()=>{ // simple visible rotate (we keep it basic)
+        // apply a fade/slide by toggling classes
+        Array.from(wrap.children).forEach((c,i)=>{
+          c.style.display = (i === pos) ? 'block' : 'none';
+        });
+        pos = (pos + 1) % wrap.children.length;
+      }, 5000);
+    })();
+
+    // Theme toggle (dark/light)
+    (function themeInit(){
+      const btn = document.getElementById('toggleTheme');
+      if(!btn) return;
+      const stored = localStorage.getItem('theme');
+      if(stored === 'dark') document.body.classList.add('dark');
+      btn.addEventListener('click', ()=>{
+        document.body.classList.toggle('dark');
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+    })();
+
+    // Quick menu toggle
+    function toggleQuick(){
+      const q = document.getElementById('quickMenu');
+      const btn = document.getElementById('quickToggle');
+      if(!q) return;
+      const open = q.classList.toggle('hide') ? true : false; // toggles; hide class means hidden, so invert
+      // better control:
+      if(q.classList.contains('hide')){
+        q.classList.remove('hide');
+        btn.setAttribute('aria-expanded','true');
+      } else {
+        q.classList.add('hide');
+        btn.setAttribute('aria-expanded','false');
+      }
+    }
+
+    // Price calculator
+    const PRICE = { standard:300, premium:500, deluxe:800 };
+    const HALL_FEE = 20000;
+    const MIN_TOTAL = Number(getComputedStyle(document.documentElement).getPropertyValue('--min-price')) || 50000;
+    const MAX_TOTAL = Number(getComputedStyle(document.documentElement).getPropertyValue('--max-price')) || 200000;
+    function numberWithCommas(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    function updateEstimate(){
+      const guests = Number(document.getElementById('guests').value) || 0;
+      const pkg = document.getElementById('package').value;
+      const decor = document.getElementById('decor').value;
+      const perGuest = PRICE[pkg] || PRICE.standard;
+      let rawTotal = (perGuest * guests) + HALL_FEE;
+      if(decor === 'themed') rawTotal += 20000;
+      if(decor === 'luxury') rawTotal += 50000;
+      let display = '';
+      if(rawTotal < MIN_TOTAL) display = 'Estimated total: From ₹' + numberWithCommas(MIN_TOTAL) + ' (minimum)';
+      else if(rawTotal > MAX_TOTAL) display = 'Estimated total: Up to ₹' + numberWithCommas(MAX_TOTAL) + ' (approx)';
+      else display = 'Estimated total: ₹' + numberWithCommas(rawTotal);
+      document.getElementById('estimateBox').textContent = display;
+    }
+    window.updateEstimate = updateEstimate;
+
+    function submitBooking(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const date = document.getElementById('date').value;
+      if(!name || !email || !date){
+        showMessage('Please fill Name, Email and Date to submit.', true);
+        return false;
+      }
+      const payload = {
+        name, email,
+        phone: document.getElementById('phone').value.trim(),
+        date,
+        guests: Number(document.getElementById('guests').value) || 0,
+        package: document.getElementById('package').value,
+        decor: document.getElementById('decor').value,
+        notes: document.getElementById('notes').value.trim(),
+        estimated: document.getElementById('estimateBox').textContent || ''
+      };
+      console.log('Booking payload:', payload);
+      showMessage('Booking request submitted — we will contact you within 24 hours.', false);
+      // reset
+      document.getElementById('bookingForm').reset();
+      updateEstimate();
+      return false;
+    }
+
+    function showMessage(msg, isError){
+      const el = document.getElementById('msg');
+      if(!el) return;
+      el.textContent = msg;
+      el.style.color = isError ? getComputedStyle(document.documentElement).getPropertyValue('--danger') : getComputedStyle(document.documentElement).getPropertyValue('--success');
+      setTimeout(()=>{ el.textContent=''; }, 9000);
+    }
+
+    const OCCASIONS = {
+      wedding: {
+        title: "Weddings",
+        intro: "Full wedding packages with decor, catering partners, stage and bridal rooms.",
+        packages: [
+          { name: "Basic Wedding", range: "₹50,000 - ₹75,000", features: ["Hall rental", "Basic lights", "Standard seating"] },
+          { name: "Premium Wedding", range: "₹80,000 - ₹1,50,000", features: ["Decor package", "Professional sound", "Stage setup"] },
+          { name: "Royal Wedding", range: "₹1,50,000 - ₹2,00,000", features: ["Custom decor", "VIP seating", "Dedicated event manager"] }
+        ]
+      },
+      birthday: {
+        title: "Birthday Parties",
+        intro: "Fun and themed birthday events for kids and adults.",
+        packages: [
+          { name: "Kids Party", range: "₹50,000 - ₹80,000", features: ["Theme setup", "Kids seating", "Entertainment partner"] },
+          { name: "Adult Celebration", range: "₹75,000 - ₹1,20,000", features: ["DJ setup", "Open bar options", "Custom lighting"] }
+        ]
+      },
+      corporate: {
+        title: "Corporate Events",
+        intro: "Professional spaces for meetings, award nights and seminars.",
+        packages: [
+          { name: "Meetings / Seminars", range: "₹50,000 - ₹1,00,000", features: ["Projector & screen", "Stage", "AV support"] },
+          { name: "Annual Day / Awards", range: "₹1,00,000 - ₹2,00,000", features: ["Stage & decor", "Seating for large audience", "Catering"] }
+        ]
+      },
+      engagement: {
+        title: "Engagement Ceremonies",
+        intro: "Intimate engagement events with elegant decor.",
+        packages: [
+          { name: "Intimate", range: "₹50,000 - ₹90,000", features: ["Small stage", "Seating", "Light decor"] },
+          { name: "Grand", range: "₹90,000 - ₹1,60,000", features: ["Custom decor", "Professional sound", "Photography partner"] }
+        ]
+      },
+      baby: {
+        title: "Baby Showers",
+        intro: "Comfortable private settings for baby showers and ceremonies.",
+        packages: [
+          { name: "Classic Baby Shower", range: "₹50,000 - ₹85,000", features: ["Decor", "Small stage", "Refreshments"] }
+        ]
+      },
+      reception: {
+        title: "Receptions",
+        intro: "Reception halls with premium decor & catering options.",
+        packages: [
+          { name: "Reception Standard", range: "₹80,000 - ₹1,50,000", features: ["Stage", "Lighting", "Catering"] },
+          { name: "Reception Deluxe", range: "₹1,50,000 - ₹2,00,000", features: ["Custom theme", "VIP services", "Event manager"] }
+        ]
+      },
+      other: {
+        title: "Other Celebrations",
+        intro: "Any other celebration — anniversaries, cultural events, launch parties.",
+        packages: [
+          { name: "Small Gathering", range: "₹50,000 - ₹90,000", features: ["Basic setup", "Seating"] },
+          { name: "Large Event", range: "₹90,000 - ₹2,00,000", features: ["Full hall", "Decor & AV", "Event manager"] }
+        ]
+      }
+    };
+
+    function showOccasion(key){
+      const container = document.getElementById('occasionDetails');
+      if(!container) return;
+      const data = OCCASIONS[key] || OCCASIONS['other'];
+      let html = '<div style="margin-top:12px">';
+      html += '<h3 style="margin:0 0 8px 0">' + escapeHtml(data.title) + '</h3>';
+      html += '<p class="muted" style="margin-top:6px">' + escapeHtml(data.intro) + '</p>';
+      html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">';
+      data.packages.forEach(pkg=>{
+        html += '<div class="card">';
+        html += '<div style="font-weight:800;color:var(--accent);">' + escapeHtml(pkg.name) + '</div>';
+        html += '<div class="muted" style="margin-top:6px;font-weight:700;color:#047857">' + escapeHtml(pkg.range) + '</div>';
+        html += '<ul style="margin-top:8px;color:var(--muted);margin-left:18px">';
+        pkg.features.forEach(f => { html += '<li>' + escapeHtml(f) + '</li>'; });
+        html += '</ul>';
+        html += '<div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">';
+        html += '<button class="btn" onclick="openSamePage(\'booking\')">Book</button>';
+        html += '</div></div>';
+      });
+      html += '</div></div>';
+      container.innerHTML = html;
+      container.scrollIntoView({behavior:'smooth'});
+    }
+
+    function escapeHtml(s){
+      if(!s) return '';
+      return s.replace(/[&<>"'`=\/]/g, function (c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'}[c];
+      });
+    }
+
+    // small reveal on scroll
+    function revealOnScroll(){
+      const items = document.querySelectorAll('.reveal');
+      const offset = window.innerHeight * 0.85;
+      items.forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < offset) el.classList.add('show');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', function(){ revealOnScroll(); bootPageFromQuery(); updateEstimate(); });
+
+    // expose some functions for inline onclick
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.showOccasion = showOccasion;
+    window.submitBooking = submitBooking;
+    window.selectPackageAndOpen = function(pkg){ openSamePage('booking'); document.getElementById('package').value = pkg; updateEstimate(); };
+
+  </script>
+
+</body>
+</html>
